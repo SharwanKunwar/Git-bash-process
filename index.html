@@ -1,24 +1,83 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Practice to Make New Repository</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShortConcept - Long Video Splitter</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-    <div class="box title-box">
-        <h2>Steps to Make a New Repository Using Git Bash Terminal</h2>
-    </div>
-    <div class="box list-box">
-        <ol>
-            <li>Creating Git in a folder or directory by using this command: <code>git init</code></li>
-            <li>Navigate to your project directory using <code>cd /path/to/your/project</code></li>
-            <li>Stage files using <code>git add .</code></li>
-            <li>Commit the changes with <code>git commit -m "Initial commit"</code></li>
-            <li>(Optional) Add a remote repository using <code>git remote add origin &lt;remote-url&gt;</code></li>
-            <li>(Optional) Push changes to the remote repository using <code>git push -u origin master</code></li>
-        </ol>
-    </div>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <h1>ShortConcept</h1>
+        <p>Turn long videos into navigable learning sessions.</p>
+      </div>
+      <span class="badge">Netflix-style segmented learning</span>
+    </header>
+
+    <main class="layout">
+      <aside class="playlist-panel">
+        <div class="panel-heading">
+          <h2>Segments</h2>
+          <small id="segmentMeta">No playlist yet</small>
+        </div>
+        <ul id="playlist" class="playlist"></ul>
+      </aside>
+
+      <section class="player-panel">
+        <div class="card input-card">
+          <h2>Video Input</h2>
+          <div class="grid-inputs">
+            <label>
+              YouTube URL
+              <input id="youtubeUrl" type="url" placeholder="https://www.youtube.com/watch?v=..." />
+            </label>
+            <button id="loadYoutube" class="btn btn-primary">Load YouTube</button>
+
+            <label>
+              Upload Video
+              <input id="videoUpload" type="file" accept="video/*" />
+            </label>
+          </div>
+        </div>
+
+        <div class="card split-card">
+          <h2>Split Configuration</h2>
+          <div class="split-controls">
+            <label><input type="radio" name="interval" value="600" checked /> 10 minutes</label>
+            <label><input type="radio" name="interval" value="1800" /> 30 minutes</label>
+            <label><input type="radio" name="interval" value="3600" /> 1 hour</label>
+            <label class="custom">Custom (minutes)
+              <input id="customMinutes" type="number" min="1" step="1" placeholder="e.g. 45" />
+            </label>
+            <label>
+              Speed
+              <select id="speedControl">
+                <option value="1">1x</option>
+                <option value="1.5">1.5x</option>
+                <option value="2">2x</option>
+              </select>
+            </label>
+            <button id="generateSegments" class="btn btn-accent">Generate Playlist</button>
+          </div>
+        </div>
+
+        <div class="card video-card">
+          <div id="videoContainer" class="video-container">
+            <div class="placeholder">Load a YouTube URL or upload a video file to begin.</div>
+          </div>
+          <div class="status-row">
+            <span id="sourceLabel">Source: none</span>
+            <span id="durationLabel">Duration: --:--</span>
+            <span id="currentSegmentLabel">Current segment: none</span>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://www.youtube.com/iframe_api"></script>
+  <script src="app.js"></script>
 </body>
 </html>
